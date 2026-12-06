@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex"><style data-agent-artifacts-theme>
+
+:root {
+  color-scheme: light dark;
+  --background: #ffffff;
+  --foreground: #14171a;
+  --muted: #f3f4f6;
+  --muted-foreground: #5b6472;
+  --card: #f8f9fb;
+  --card-foreground: #14171a;
+  --popover: #ffffff;
+  --popover-foreground: #14171a;
+  --secondary: #eef0f4;
+  --secondary-foreground: #1f242c;
+  --border: #e2e6ec;
+  --ring: #2563eb;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --accent: #eef2ff;
+  --accent-foreground: #1e3a8a;
+  --accent-surface: #e0e7ff;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --destructive-surface: #fee2e2;
+  --warning: #d97706;
+  --warning-foreground: #ffffff;
+  --warning-surface: #fef3c7;
+  --success: #16a34a;
+  --success-foreground: #ffffff;
+  --info: #0284c7;
+  --info-foreground: #ffffff;
+  --code-background: #f3f5f8;
+  --chart-1: #2563eb;
+  --chart-2: #0d9488;
+  --chart-3: #d97706;
+  --chart-4: #9333ea;
+  --chart-5: #e11d48;
+  --chart-6: #4f46e5;
+  --radius: 10px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #111317;
+  --foreground: #eceff4;
+  --muted: #1b1f27;
+  --muted-foreground: #9aa4b2;
+  --card: #171a21;
+  --card-foreground: #eceff4;
+  --popover: #1c2028;
+  --popover-foreground: #eceff4;
+  --secondary: #222732;
+  --secondary-foreground: #e5e9f0;
+  --border: #2a303d;
+  --ring: #60a5fa;
+  --primary: #60a5fa;
+  --primary-foreground: #0b1120;
+  --accent: #1e293b;
+  --accent-foreground: #bfdbfe;
+  --accent-surface: #1e3a5f;
+  --destructive: #f87171;
+  --destructive-foreground: #1f0909;
+  --destructive-surface: #3b1414;
+  --warning: #fbbf24;
+  --warning-foreground: #1f1606;
+  --warning-surface: #3a2a0a;
+  --success: #4ade80;
+  --success-foreground: #06210f;
+  --info: #38bdf8;
+  --info-foreground: #061c29;
+  --code-background: #161b24;
+  --chart-1: #60a5fa;
+  --chart-2: #2dd4bf;
+  --chart-3: #fbbf24;
+  --chart-4: #c084fc;
+  --chart-5: #fb7185;
+  --chart-6: #818cf8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --background: #111317;
+    --foreground: #eceff4;
+    --muted: #1b1f27;
+    --muted-foreground: #9aa4b2;
+    --card: #171a21;
+    --card-foreground: #eceff4;
+    --popover: #1c2028;
+    --popover-foreground: #eceff4;
+    --secondary: #222732;
+    --secondary-foreground: #e5e9f0;
+    --border: #2a303d;
+    --ring: #60a5fa;
+    --primary: #60a5fa;
+    --primary-foreground: #0b1120;
+    --accent: #1e293b;
+    --accent-foreground: #bfdbfe;
+    --accent-surface: #1e3a5f;
+    --destructive: #f87171;
+    --destructive-foreground: #1f0909;
+    --destructive-surface: #3b1414;
+    --warning: #fbbf24;
+    --warning-foreground: #1f1606;
+    --warning-surface: #3a2a0a;
+    --success: #4ade80;
+    --success-foreground: #06210f;
+    --info: #38bdf8;
+    --info-foreground: #061c29;
+    --code-background: #161b24;
+    --chart-1: #60a5fa;
+    --chart-2: #2dd4bf;
+    --chart-3: #fbbf24;
+    --chart-4: #c084fc;
+    --chart-5: #fb7185;
+    --chart-6: #818cf8;
+  }
+}
+
+html, body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  padding: 16px;
+  box-sizing: border-box;
+}
+html[data-layout="app"], html[data-layout="app"] body {
+  padding: 0;
+  min-height: 100%;
+}
+</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Artifacts Hub — Live Overview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+    }
+    .wrap { display: flex; flex-direction: column; gap: 14px; }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .header h1 { margin: 0; font-size: 1.25rem; letter-spacing: -0.01em; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--accent);
+      color: var(--accent-foreground);
+      font-family: var(--font-mono);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted-foreground);
+    }
+    .cmd-list {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cmd-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cmd-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      background: var(--code-background);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--foreground);
+      overflow-wrap: anywhere;
+    }
+    .cmd-desc { font-size: 0.82rem; color: var(--muted-foreground); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header" data-section="Overview">
+      <h1>Agent Artifacts &amp; Personal Web-App Hub</h1>
+      <span class="pill">Tailnet HTTPS · :8445</span>
+    </div>
+
+    <div class="grid">
+      <section class="card" data-section="T3 Code Dual-Surface">
+        <h2><span class="dot" style="background:var(--chart-1)"></span>T3 Code + Safari Parity</h2>
+        <p>Compact HTML renders inline via <code>html_render</code> and opens at a persistent Tailnet Safari URL with synced light/dark tokens.</p>
+      </section>
+      <section class="card" data-section="Safari Annotations">
+        <h2><span class="dot" style="background:var(--chart-2)"></span>Safari Annotations</h2>
+        <p>Highlight text on Mac or iPhone Safari to post comments into <code>notes.jsonl</code>. Agent replies stream back live over SSE.</p>
+      </section>
+      <section class="card" data-section="Web Apps">
+        <h2><span class="dot" style="background:var(--chart-3)"></span>Personal Web Apps</h2>
+        <p>Serve static SPAs or reverse-proxy local HTTP + WebSocket backends under <code>/apps/&lt;name&gt;/</code> on the same PWA origin.</p>
+      </section>
+      <section class="card" data-section="Public Share">
+        <h2><span class="dot" style="background:var(--chart-4)"></span>Opt-In allenw.xyz</h2>
+        <p>Private by default. Run <code>artifacts share</code> when you explicitly want a standalone <code>allenw.xyz/artifacts/&lt;uid&gt;.html</code> link.</p>
+      </section>
+    </div>
+
+    <section class="cmd-list" data-section="Quick Commands">
+      <div class="cmd-row">
+        <code>artifacts publish &lt;file-or-dir&gt;</code>
+        <span class="cmd-desc">Publish HTML, Markdown, or file bundle privately</span>
+      </div>
+      <div class="cmd-row">
+        <code>artifacts update &lt;slug&gt; &lt;path&gt;</code>
+        <span class="cmd-desc">Bump revision &amp; live-reload open Safari tabs</span>
+      </div>
+      <div class="cmd-row">
+        <code>artifacts notes &lt;slug&gt; --open</code>
+        <span class="cmd-desc">Inspect comments left from Mac/iPhone Safari</span>
+      </div>
+      <div class="cmd-row">
+        <code>artifacts share &lt;slug&gt;</code>
+        <span class="cmd-desc">Compile &amp; push standalone public link to allenw.xyz</span>
+      </div>
+      <div class="cmd-row">
+        <code>artifacts app register &lt;name&gt; --dir|--upstream</code>
+        <span class="cmd-desc">Mount static SPA or backend app at /apps/&lt;name&gt;/</span>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
